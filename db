@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS finance_db;
+USE finance_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(15) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+USE finance_empirez;
+
+-- Track if it's the user's first time setting up
+CREATE TABLE IF NOT EXISTS users_first_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    status ENUM('no', 'yes') DEFAULT 'no',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Financial Journal
+CREATE TABLE IF NOT EXISTS journal (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    debit VARCHAR(50) NOT NULL,
+    credit VARCHAR(50) NOT NULL,
+    amount DECIMAL(15, 2) NOT NULL,
+    entry_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+USE finance_empirez;
+
+CREATE TABLE IF NOT EXISTS signin_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    identifier VARCHAR(100) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    attempt_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

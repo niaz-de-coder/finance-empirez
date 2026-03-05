@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Empirez | Account Access</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                navy: { 800: '#1e293b', 900: '#0f172a' },
+                gold: { 500: '#d4af37', 600: '#b8860b' }
+              },
+              fontFamily: {
+                serif: ['Georgia', 'serif'],
+                sans: ['Inter', 'system-ui', 'sans-serif'],
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans text-white p-6">
+
+    <div class="max-w-md w-full glass-card p-10 rounded-2xl shadow-2xl text-center">
+        <div class="mb-8">
+            <div class="inline-block p-4 rounded-full bg-navy-900 border border-gold-500/50 mb-4">
+                <svg class="w-10 h-10 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-serif text-white mb-2">Secure Portal</h1>
+            <p class="text-gray-400 text-sm">Track Your Finance With Digital Strategy</p>
+        </div>
+
+        <div class="space-y-4">
+            <a href="signin.php" class="block w-full py-4 bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold rounded shadow-lg btn-hover transition-all duration-300 uppercase tracking-widest text-sm">
+                Sign In
+            </a>
+            
+            <div class="relative flex py-4 items-center">
+                <div class="flex-grow border-t border-gray-700"></div>
+                <span class="flex-shrink mx-4 text-gray-500 text-xs uppercase tracking-tighter">or</span>
+                <div class="flex-grow border-t border-gray-700"></div>
+            </div>
+
+            <a href="signup.php" class="block w-full py-4 border-2 border-gold-500/50 hover:border-gold-500 text-gold-500 font-bold rounded btn-hover transition-all duration-300 uppercase tracking-widest text-sm">
+                Create New Account
+            </a>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-white/5">
+            <a href="index.html" class="text-gray-400 hover:text-white text-xs transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                Return to Homepage
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Simple entry animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.glass-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.8s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
